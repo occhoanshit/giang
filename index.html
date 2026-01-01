@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lớp 12 mà bạn đang làm gì?</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+body{
+    margin:0;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    text-align:center;
+    color:#333;
+}
+h1{
+    margin-top:30px;
+    font-size:2.6rem;
+    animation:shake 1s infinite;
+}
+@keyframes shake{
+    0%{transform:rotate(0)}
+    25%{transform:rotate(1deg)}
+    50%{transform:rotate(0)}
+    75%{transform:rotate(-1deg)}
+    100%{transform:rotate(0)}
+}
+.box{
+    background:#fff;
+    width:90%;
+    max-width:520px;
+    margin:25px auto;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+.btn{
+    padding:12px 20px;
+    border:none;
+    border-radius:30px;
+    font-size:1rem;
+    margin:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+.good{background:#4caf50;color:#fff}
+.bad{background:#f44336;color:#fff}
+.btn:hover{transform:scale(1.1)}
+.progress{
+    background:#eee;
+    height:25px;
+    border-radius:20px;
+    overflow:hidden;
+}
+.bar{
+    height:100%;
+    width:40%;
+    background:linear-gradient(90deg,#ff416c,#ff4b2b);
+    transition:.5s;
+}
+.small{font-size:.9rem;color:#777}
+#runBtn{position:relative}
+
+footer{
+    margin:40px 0;
+    font-size:.9rem;
+    opacity:.8;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📚 LỚP 12 RỒI ĐÓ</h1>
+
+<div class="box">
+    <p><strong>Chào bạn.</strong></p>
+    <p>Bạn đang ở lớp 12.</p>
+    <p>Và bạn đang <strong>không học bài</strong>.</p>
+
+    <button class="btn good" onclick="deny()">Không, tôi đang học</button>
+    <button class="btn bad" onclick="accept()">Ừ… đúng</button>
+</div>
+
+<div class="box">
+    <h3>🧠 Những điều bạn đang làm</h3>
+    <p>☑ Nghĩ “mai học cũng được”</p>
+    <p>☑ Nghĩ “xem chút rồi học”</p>
+    <p>☑ Và chưa bao giờ là “chút”</p>
+</div>
+
+<div class="box">
+    <h3>📉 Độ chăm học hôm nay</h3>
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+    <p class="small" id="barText">40% – còn hy vọng (mong manh)</p>
+</div>
+
+<div class="box">
+    <h3>⏱ Bạn đã lãng phí</h3>
+    <p><strong><span id="time">0</span> giây</strong></p>
+    <p class="small">Mỗi giây này không quay lại đâu.</p>
+</div>
+
+<div class="box">
+    <h3>🎯 Hành động</h3>
+    <button class="btn good" onclick="motivation()">Cho tôi động lực</button>
+    <button class="btn bad" id="runBtn">Thoát ra học bài</button>
+</div>
+
+<div class="box">
+    <h3>⏳ Đếm ngược kỳ thi</h3>
+    <p><strong>??? ngày nữa</strong></p>
+    <p class="small">Không biết chính xác, nhưng chắc chắn là đang tới.</p>
+</div>
+
+<footer>
+    <p>Trang web này không cứu bạn.</p>
+    <p>Nó chỉ nhắc rằng <strong>bài tập vẫn đang đợi</strong> 😌</p>
+</footer>
+
+<script>
+let time=0;
+let bar=document.getElementById("bar");
+let barText=document.getElementById("barText");
+
+setInterval(()=>{
+    time++;
+    document.getElementById("time").innerText=time;
+
+    if(time===10){
+        bar.style.width="30%";
+        barText.innerText="30% – sách vở bắt đầu thất vọng";
+    }
+    if(time===20){
+        bar.style.width="20%";
+        barText.innerText="20% – giáo viên cảm nhận được";
+    }
+    if(time===30){
+        bar.style.width="10%";
+        barText.innerText="10% – thôi xong rồi";
+        alert("Bạn đã ở đây 30 giây.\nBài tập thì vẫn chưa mở.");
+    }
+},1000);
+
+function deny(){
+    alert("🤡 Học sinh chăm chỉ không cần chứng minh.");
+}
+function accept(){
+    alert("Thật thà là tốt.\nNhưng điểm số không quan tâm điều đó.");
+}
+function motivation(){
+    alert("Động lực gửi rồi 📦\nNhưng bạn vẫn ở đây.");
+}
+
+// NÚT CHẠY TRỐN
+const runBtn=document.getElementById("runBtn");
+runBtn.addEventListener("mouseover",()=>{
+    runBtn.style.left=Math.random()*200-100+"px";
+    runBtn.style.top=Math.random()*200-100+"px";
+});
+</script>
+
+</body>
+</html>
